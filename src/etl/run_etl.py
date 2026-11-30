@@ -1,24 +1,3 @@
-
-"""
-Orchestrateur ETL PaySim vers PostgreSQL.
-
-Pipeline :
-    Extraction -> Validation -> Transformation -> Chargement
-
-Fonctionnalités :
-- Traitement du CSV par lots.
-- Chargement PostgreSQL idempotent.
-- Reprise après interruption.
-- Vérification finale des données.
-- Création des index.
-- Actualisation des statistiques PostgreSQL.
-
-Exemples :
-    python -m src.etl.run_etl --max-chunks 1
-    python -m src.etl.run_etl --chunk-size 20000 --max-chunks 3
-    python -m src.etl.run_etl --chunk-size 50000
-"""
-
 import argparse
 import time
 from pathlib import Path

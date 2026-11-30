@@ -1,22 +1,3 @@
-""" import os
-
-from dotenv import load_dotenv
-
-load_dotenv()
-
-
-def pg_params() -> dict:
-    return {
-        "host": os.getenv("POSTGRES_HOST", "localhost"),
-        "port": int(os.getenv("POSTGRES_PORT", "5433")),
-        "user": os.getenv("POSTGRES_USER", "fraud_user"),
-        "password": os.getenv("POSTGRES_PASSWORD"),
-        "dbname": os.getenv("POSTGRES_DB", "fraud_db"),
-    } """
-    
-
-
-
 import os
 
 from dotenv import load_dotenv

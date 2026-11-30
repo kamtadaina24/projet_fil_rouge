@@ -1,15 +1,3 @@
-"""
-API de scoring de fraude.
-
-Lancer :  uvicorn src.api.main:app --port 8000
-Docs   :  http://localhost:8000/docs
-
-POST  /predict               score une transaction (idempotent sur external_event_id)
-GET   /alerts                alertes, triées par risque, filtrées par statut
-PATCH /alerts/{id}/review    décision d'un analyste (supervision humaine)
-GET   /health  /ready        vivacité / disponibilité (modèle + base)
-"""
-
 import os
 from contextlib import asynccontextmanager
 from functools import lru_cache

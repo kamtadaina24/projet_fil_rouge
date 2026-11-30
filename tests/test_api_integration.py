@@ -1,11 +1,3 @@
-"""
-Tests d'intégration : API + vrai PostgreSQL (schéma sql/01_schema.sql chargé).
-
-Désactivés par défaut pour ne jamais toucher une base par accident :
-    PowerShell :  $env:RUN_INTEGRATION="1"; python -m pytest -m integration -q
-Ils ne créent / ne suppriment que des lignes dont l'identifiant commence par "it-".
-"""
-
 import os
 
 import psycopg2

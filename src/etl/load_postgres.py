@@ -1,17 +1,3 @@
-
-"""
-Chargement des données PaySim dans PostgreSQL.
-
-Fonctionnement :
-1. Réception des DataFrames transformés.
-2. COPY vers des tables temporaires.
-3. Insertion des comptes avant les transactions.
-4. Gestion des doublons avec ON CONFLICT DO NOTHING.
-5. COMMIT si tout réussit, ROLLBACK sinon.
-
-Une transaction SQL est utilisée pour chaque lot.
-"""
-
 import csv
 import io
 

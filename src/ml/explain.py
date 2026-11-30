@@ -1,29 +1,3 @@
-"""
-Explication locale d'un score par REMPLACEMENT de groupes de variables.
-
-Pour une transaction, on remplace tour à tour chaque GROUPE de variables par
-les valeurs de transactions de RÉFÉRENCE (un échantillon de transactions
-légitimes de l'entraînement) et on mesure de combien le score baisse en moyenne :
-
-    contribution_g = score(transaction)
-                     - moyenne des scores quand le groupe g prend les valeurs d'une référence
-
-Positive : le groupe POUSSE le risque vers le haut.
-
-Pourquoi des groupes et pas des variables isolées ? amount_log, amount_ratio,
-empties_account et oldbalance_orig_log décrivent la même chose (le montant par
-rapport au solde). En remplacer UNE seule ne change pas le score, les autres
-compensent : l'explication serait vide. Les groupes correspondent en plus à
-des notions que l'analyste comprend.
-
-Pourquoi un échantillon de référence et pas une valeur « médiane » ? Pour une
-variable binaire (empties_account), la médiane peut valoir 1 : « neutraliser »
-reviendrait alors à ne rien changer.
-
-Méthode valable pour n'importe quel modèle. Limite assumée : explication
-approximative, non additive (les contributions ne se somment pas au score).
-"""
-
 import numpy as np
 import pandas as pd
 

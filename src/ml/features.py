@@ -1,21 +1,3 @@
-
-"""
-Construction des variables prédictives pour PaySim.
-
-Ce module prépare les données pour le modèle de détection
-de fraude et pour la future API.
-
-Variables exclues du modèle :
-- step : réservé à la séparation chronologique
-- is_fraud : cible, inconnue lors d'une prédiction
-- is_flagged_fraud : résultat d'une règle de détection
-- newbalance_orig : solde après transaction
-- newbalance_dest : solde après transaction
-- identifiants des comptes
-
-Le modèle utilise exactement 10 variables numériques.
-"""
-
 import numpy as np
 import pandas as pd
 

@@ -1,10 +1,3 @@
-"""
-Journal des prédictions dans MongoDB, sans jamais bloquer l'API.
-
-PostgreSQL reste la source de vérité : une panne de MongoDB fait perdre
-un journal technique, jamais une décision.
-"""
-
 import logging
 import time
 

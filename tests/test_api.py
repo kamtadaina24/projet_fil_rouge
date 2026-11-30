@@ -1,8 +1,3 @@
-"""
-Tests de l'API SANS base de données : le dépôt PostgreSQL et le journal
-MongoDB sont remplacés par des faux (dependency_overrides).
-"""
-
 import pytest
 from fastapi.testclient import TestClient
 

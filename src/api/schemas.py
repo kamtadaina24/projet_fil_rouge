@@ -1,11 +1,3 @@
-"""
-Schémas d'entrée et de sortie de l'API.
-
-Pydantic valide AVANT tout accès à la base : un format invalide
-renvoie 422 sans toucher PostgreSQL. Les contraintes SQL restent
-la seconde ligne de défense.
-"""
-
 from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field

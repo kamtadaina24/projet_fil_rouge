@@ -1,5 +1,3 @@
-"""Tests de evaluate_model et de l'explication locale."""
-
 import numpy as np
 import pandas as pd
 import pytest

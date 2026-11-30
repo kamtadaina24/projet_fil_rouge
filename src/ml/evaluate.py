@@ -1,16 +1,3 @@
-
-"""
-Évaluation du modèle de détection de fraude PaySim.
-
-Fonctions :
-- choose_threshold : choisir un seuil sur la validation.
-- evaluate_model : calculer les métriques du modèle.
-
-Important :
-Le seuil doit être choisi uniquement sur le jeu
-de validation, jamais sur le jeu de test.
-"""
-
 import numpy as np
 
 from sklearn.metrics import (

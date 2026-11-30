@@ -1,18 +1,3 @@
-"""
-Entraînement du modèle de détection de fraude.
-
-Exécution :
-    python -m src.ml.train                      # données complètes
-    python -m src.ml.train --max-step 200       # essai rapide sur les 200 premières étapes
-
-Étapes :
-    1. lecture des transactions « batch » dans PostgreSQL (curseur serveur)
-    2. découpage temporel train / validation / test (selon step)
-    3. entraînement : arbres boostés (HistGradientBoosting, class_weight="balanced")
-    4. seuil choisi sur la VALIDATION (rappel visé), test utilisé une seule fois
-    5. sauvegarde : modèle + seuil + version, et rapport de métriques
-"""
-
 import argparse
 import json
 from datetime import datetime, timezone

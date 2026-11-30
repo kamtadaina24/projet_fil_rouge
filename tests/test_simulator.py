@@ -1,5 +1,3 @@
-"""Tests du simulateur : charge utile, reproductibilité, aucune fuite de la cible."""
-
 import pandas as pd
 import pytest
 

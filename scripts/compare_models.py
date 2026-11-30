@@ -1,14 +1,3 @@
-"""
-Comparaison de modèles sur le MÊME découpage temporel (expérience, hors production).
-
-Exécution :
-    python -m scripts.compare_models                  # données complètes
-    python -m scripts.compare_models --max-step 300   # essai rapide
-
-Règle identique pour tous : seuil choisi sur la VALIDATION (rappel visé),
-puis mesure sur le TEST. Aucun modèle n'est sauvegardé.
-"""
-
 import argparse
 import time
 

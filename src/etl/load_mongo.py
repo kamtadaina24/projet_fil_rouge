@@ -1,14 +1,3 @@
-
-"""
-Journalisation des prédictions de fraude dans MongoDB.
-
-Base : fraud_logs
-Collection : prediction_logs
-
-PostgreSQL reste la source de vérité.
-MongoDB conserve les journaux techniques des prédictions.
-"""
-
 import math
 import os
 from datetime import datetime, timezone

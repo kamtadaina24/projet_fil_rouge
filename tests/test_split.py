@@ -1,11 +1,3 @@
-
-"""
-Tests unitaires de la séparation chronologique.
-
-Exécution :
-    python -m pytest tests/test_split.py -v
-"""
-
 import numpy as np
 import pandas as pd
 import pytest

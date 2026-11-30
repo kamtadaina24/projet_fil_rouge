@@ -1,13 +1,3 @@
-
-"""
-Tests unitaires du module src.ml.features.
-
-Ces tests ne nécessitent ni PostgreSQL ni MongoDB.
-
-Exécution :
-    python -m pytest tests/test_features.py -v
-"""
-
 import numpy as np
 import pandas as pd
 import pytest

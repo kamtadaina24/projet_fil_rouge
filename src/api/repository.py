@@ -1,11 +1,3 @@
-"""
-Accès PostgreSQL de l'API.
-
-Toute la logique SQL est ici : main.py ne contient aucune requête.
-Une seule transaction par appel : comptes, transaction et alerte sont
-enregistrés ensemble, ou pas du tout.
-"""
-
 import os
 from contextlib import contextmanager
 from decimal import Decimal

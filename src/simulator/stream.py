@@ -1,18 +1,3 @@
-"""
-Simulateur de flux : envoie des transactions une par une à l'API et mesure
-le taux de succès et la latence.
-
-Lancer (API démarrée, modèle entraîné) :
-    python -m src.simulator.stream                       # 1 000 requêtes
-    python -m src.simulator.stream --requests 200 --fraud-share 0.10
-
-Objectifs mesurés : succès >= 99,9 % et latence p95 < 200 ms.
-Sortie : reports/load_test.json
-
-Les transactions envoyées sont ENREGISTRÉES (source_type = 'api') : elles
-n'affectent pas l'entraînement, qui lit uniquement les lignes 'batch'.
-"""
-
 import argparse
 import json
 import random

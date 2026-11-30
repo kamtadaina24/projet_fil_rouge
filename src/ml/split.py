@@ -1,14 +1,3 @@
-
-"""
-Séparation chronologique des transactions PaySim.
-
-Train      : step <= quantile 0.64
-Validation : quantile 0.64 < step <= quantile 0.80
-Test       : step > quantile 0.80
-
-Toutes les transactions d'un même step restent ensemble.
-"""
-
 import math
 
 import pandas as pd
