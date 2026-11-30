@@ -1,0 +1,51 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Donnees volumineuses
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Modeles entraines
+models/*
+!models/.gitkeep
+
+# Fichiers temporaires
+*.log
+.pytest_cache/
+.coverage
+.ipynb_checkpoints/
+
+# Editeurs et systeme
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+archive/
+outputs1/
+
+outputs1/

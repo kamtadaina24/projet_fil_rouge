@@ -1,0 +1,20 @@
+{
+  "requests_requested": 1000,
+  "requests": 1000,
+  "success_pct": 100.0,
+  "failures": {},
+  "alerts": 48,
+  "latency_ms": {
+    "mean": 27.7,
+    "p50": 17.2,
+    "p95": 54.9,
+    "p99": 84.8,
+    "max": 2146.9
+  },
+  "targets": {
+    "success_pct": 99.9,
+    "p95_ms": 200.0
+  },
+  "success_target_met": true,
+  "latency_target_met": true
+}

@@ -1,0 +1,53 @@
+# À enregistrer sous  .github/workflows/ci.yml
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  unit:
+    name: Tests unitaires
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q -m "not integration"
+
+  integration:
+    name: Tests d'intégration (PostgreSQL)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          # Identifiants jetables d'un conteneur créé puis détruit par ce job
+          POSTGRES_USER: fraud_user
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: fraud_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fraud_user -d fraud_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RUN_INTEGRATION: "1"
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: fraud_user
+      POSTGRES_PASSWORD: ci_only_password
+      POSTGRES_DB: fraud_db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Créer le schéma
+        run: psql "postgresql://fraud_user:ci_only_password@localhost:5432/fraud_db" -v ON_ERROR_STOP=1 -f sql/01_schema.sql
+      - run: python -m pytest -q -m integration
