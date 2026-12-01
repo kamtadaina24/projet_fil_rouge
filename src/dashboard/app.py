@@ -170,6 +170,7 @@ with tab_score:
             st.error(explain_error(status, body))
         else:
             st.session_state.last_prediction = body
+            st.session_state.last_inputs = {"amount": amount, "old_orig": old_orig}
 
     result = st.session_state.get("last_prediction")
     if result:
@@ -181,10 +182,18 @@ with tab_score:
         else:
             st.success("Transaction autorisée", icon="✅")
 
-        col_score, col_threshold, col_model = st.columns(3)
+        inputs = st.session_state.get("last_inputs") or {}
+        if inputs.get("amount", 0) > inputs.get("old_orig", 0):
+            st.warning(
+                "Le montant dépasse le solde de l'émetteur. L'API évalue le risque de fraude, "
+                "elle ne vérifie pas que le compte peut payer : ce contrôle relève d'une autre règle métier.",
+                icon="⚠️",
+            )
+
+        col_score, col_threshold = st.columns(2)
         col_score.metric("Score de risque", f"{result['risk_score']:.6f}")
         col_threshold.metric("Seuil de décision", f"{result['decision_threshold']:.6f}")
-        col_model.metric("Version du modèle", result["model_version"])
+        st.caption(f"Version du modèle : `{result['model_version']}`")
 
         if result["explanation"]:
             st.subheader("Pourquoi cette alerte ?")
